@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Погода</title>
+    <style>
+        body { font-family: sans-serif; background: #eef2f7; display: flex; justify-content: center; padding-top: 60px; margin: 0; }
+        .card { background: white; border-radius: 16px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); width: 320px; text-align: center; }
+        input, button { padding: 10px; border-radius: 8px; border: 1px solid #ccc; width: 90%; margin-bottom: 10px; font-size: 16px; }
+        button { background: #4a90d9; color: white; border: none; cursor: pointer; }
+        button:hover { background: #3a7bc0; }
+        .temp { font-size: 40px; font-weight: bold; }
+        .error { color: crimson; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Погода 🌤</h1>
+        <form method="post">
+            <input type="text" name="city" value="{{ city }}" placeholder="Введите город">
+            <button type="submit">Показать погоду</button>
+        </form>
+
+        {% if weather %}
+            <h2>{{ weather.name }}, {{ weather.country }}</h2>
+            <div class="temp">{{ weather.temp }}°C</div>
+            <p>{{ weather.desc }}</p>
+            <p>Ветер: {{ weather.wind }} км/ч</p>
+        {% endif %}
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>
